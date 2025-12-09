@@ -1,0 +1,745 @@
+[gd_scene load_steps=11 format=3 uid="uid://ddhwnp2yvivbj"]
+
+[ext_resource type="Texture2D" uid="uid://cjnlh7diehbn5" path="res://art/id_bg.png" id="1_0xm2m"]
+[ext_resource type="Shader" uid="uid://cptvaks5gfsjq" path="res://starfield.gdshader" id="1_7mycd"]
+[ext_resource type="Script" uid="uid://bpo6x7cbxhvrj" path="res://main.gd" id="1_272bh"]
+[ext_resource type="Texture2D" uid="uid://bdfrbbw343uoe" path="res://art/id_goldpins.png" id="2_h2yge"]
+[ext_resource type="Theme" uid="uid://c8wyf64pu8c8" path="res://general.tres" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dmkik6mrmn61d" path="res://art/mouse.png" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://b4tpx41873ohq" path="res://bingo_box.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://ebl1ke1axcmb" path="res://features_mouse.gd" id="7_5vw27"]
+[ext_resource type="Theme" uid="uid://y3613ec43hl4" path="res://bingo_theme.tres" id="9_kek77"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+shader = ExtResource("1_7mycd")
+shader_parameter/background_color = Color(0.02, 0.04, 0.12, 1)
+shader_parameter/aspect_ratio = 1.62
+shader_parameter/density = 1.2663
+shader_parameter/layer_parascale = 4
+shader_parameter/star_speed = Vector2(0, 0)
+shader_parameter/star_wave = Vector2(0, 0)
+shader_parameter/star_size = 3.0
+shader_parameter/star_rotate_speed = -0.174
+shader_parameter/twinkle_effect = 0.76
+shader_parameter/twinkle_speed = 0.3
+shader_parameter/pixelate_enabled = false
+shader_parameter/pixelate_count = 1000.0
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_272bh")
+metadata/_edit_horizontal_guides_ = [75.0]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_272bh")
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 1344.0
+offset_bottom = 690.0
+texture = ExtResource("1_0xm2m")
+
+[node name="background2" type="TextureRect" parent="."]
+offset_left = 181.0
+offset_right = 2101.0
+offset_bottom = 1080.0
+texture = ExtResource("2_h2yge")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 216.0
+offset_top = 75.0
+offset_right = 1686.0
+offset_bottom = 1005.0
+theme = ExtResource("3_h2yge")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CharacterBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GenericCharacter" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
+layout_mode = 2
+theme = ExtResource("3_h2yge")
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme = ExtResource("3_h2yge")
+placeholder_text = "Your Name Here"
+
+[node name="TextEdit2" type="TextEdit" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
+custom_minimum_size = Vector2(500, 54)
+layout_mode = 2
+theme = ExtResource("3_h2yge")
+placeholder_text = "Your Server Here"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Mouse"
+popup/item_0/id = 0
+popup/item_1/text = "Jonkbot"
+popup/item_1/id = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect2" type="ColorRect" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.0810712, 0.175436, 0.370047, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/HBoxContainer/ColorRect2"]
+position = Vector2(82, 50)
+scale = Vector2(5, 5)
+texture = ExtResource("4_1bvp3")
+
+[node name="ColorRect3" type="ColorRect" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FeaturesMOUSE" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
+layout_mode = 2
+script = ExtResource("7_5vw27")
+
+[node name="LifeStats" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/LifeStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Lives lost: 0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/LifeStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = " Longest Life: 00:00:00 "
+horizontal_alignment = 1
+
+[node name="Clock" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Clock"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = " Time Alive: 0:00:00 "
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Clock"]
+layout_mode = 2
+text = "Start Clock"
+
+[node name="Eaten" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Eaten"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Items Eaten: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Eaten"]
+layout_mode = 2
+text = "Ate a Food"
+
+[node name="Drank" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Drank"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Liquids Drank : 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Drank"]
+layout_mode = 2
+text = "Drank"
+
+[node name="Finished" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Finished"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Finished Shift"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Finished"]
+layout_mode = 2
+toggle_mode = true
+text = "Finished"
+
+[node name="Escaped" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Escaped"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Escaped to Centcomm"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Escaped"]
+layout_mode = 2
+toggle_mode = true
+text = "Escaped"
+
+[node name="FeaturesJONKBOT" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Lives lost: 0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = " Longest Life: 00:00:00 "
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = " Time Alive: 0:00:00 "
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer3"]
+layout_mode = 2
+text = "Start Clock"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Jokes told: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer4"]
+layout_mode = 2
+text = "Told a Joke"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Trips: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer5"]
+layout_mode = 2
+text = "Tripped Someone"
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer8"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Unique Victims: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer8"]
+layout_mode = 2
+text = "Tripped Someone"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer6"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Finished Shift"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer6"]
+layout_mode = 2
+toggle_mode = true
+text = "Finished"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer7"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Escaped to Centcomm"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer7"]
+layout_mode = 2
+toggle_mode = true
+text = "Escaped"
+
+[node name="spacer" type="Label" parent="VBoxContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="BingoBox" type="GridContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+size_flags_stretch_ratio = 7.95
+columns = 5
+script = ExtResource("5_lquwl")
+
+[node name="Button0" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button1" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button5" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button6" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button7" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button8" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button9" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button10" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button11" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button12" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button13" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button14" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button15" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button16" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button17" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button18" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button19" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button20" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button21" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button22" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button23" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Button24" type="Button" parent="VBoxContainer/HBoxContainer/BingoBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+autowrap_mode = 3
+
+[node name="Bingos" type="Node2D" parent="VBoxContainer/HBoxContainer/BingoBox"]
+
+[node name="bingo0" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 990.0
+offset_bottom = 453.0
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo1" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 20.0
+offset_top = 204.0
+offset_right = 990.0
+offset_bottom = 613.0
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo2" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 20.0
+offset_top = 364.0
+offset_right = 990.0
+offset_bottom = 773.0
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo3" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 20.0
+offset_top = 524.0
+offset_right = 990.0
+offset_bottom = 933.0
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo4" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 20.0
+offset_top = 684.0
+offset_right = 990.0
+offset_bottom = 1093.0
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo5" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 120.0
+offset_top = 22.0
+offset_right = 1090.0
+offset_bottom = 431.0
+rotation = 1.5708
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo6" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 280.0
+offset_top = 22.0
+offset_right = 1250.0
+offset_bottom = 431.0
+rotation = 1.5708
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo7" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 440.0
+offset_top = 22.0
+offset_right = 1410.0
+offset_bottom = 431.0
+rotation = 1.5708
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo8" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 600.0
+offset_top = 22.0
+offset_right = 1570.0
+offset_bottom = 431.0
+rotation = 1.5708
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo9" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 760.0
+offset_top = 22.0
+offset_right = 1730.0
+offset_bottom = 431.0
+rotation = 1.5708
+scale = Vector2(0.8, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo10" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 96.0
+offset_top = 47.0
+offset_right = 1066.0
+offset_bottom = 456.0
+rotation = 0.785398
+scale = Vector2(1, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bingo11" type="Label" parent="VBoxContainer/HBoxContainer/BingoBox/Bingos"]
+visible = false
+offset_left = 776.0
+offset_top = 99.0
+offset_right = 1746.0
+offset_bottom = 508.0
+rotation = 2.35619
+scale = Vector2(1, 0.2)
+theme = ExtResource("9_kek77")
+text = "BINGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="spacer" type="HBoxContainer" parent="VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="VBoxContainer/spacer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reveal Score:"
+
+[node name="Button" type="Button" parent="VBoxContainer/spacer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reveal Score:"
+
+[node name="Label" type="Label" parent="VBoxContainer/spacer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("3_h2yge")
+text = " Your Score is: 00000000000000 "
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/spacer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("3_h2yge")
+text = " Your Score is: 00000000000000 "
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer3"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reveal Score:"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reveal Score:"
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("3_h2yge")
+text = " Your Score is: 00000000000000 "
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer3"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("3_h2yge")
+text = " Your Score is: 00000000000000 "
+vertical_alignment = 1
+
+[connection signal="item_selected" from="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/OptionButton" to="." method="job_selected"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Clock/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="timer_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Eaten/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="ate_food"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Drank/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="drank_liquid"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/Button" to="." method="reveal_score"]

@@ -1,0 +1,15 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://y3613ec43hl4"]
+
+[ext_resource type="FontFile" uid="uid://dir7385dqc7ub" path="res://fonts/NotoSansDisplay-Bold.ttf" id="1_nman0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70mg1"]
+bg_color = Color(0.923272, 0.445774, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[resource]
+Label/font_sizes/font_size = 300
+Label/fonts/font = ExtResource("1_nman0")
+Label/styles/normal = SubResource("StyleBoxFlat_70mg1")

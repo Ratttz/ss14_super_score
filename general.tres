@@ -1,0 +1,30 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://c8wyf64pu8c8"]
+
+[ext_resource type="FontFile" uid="uid://cl01tgcuj034u" path="res://fonts/NotoSansDisplay-Regular.ttf" id="1_4rppt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4rppt"]
+bg_color = Color(0, 0.397432, 0.119879, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oio36"]
+bg_color = Color(0.29219, 0.29219, 0.29219, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[resource]
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("1_4rppt")
+Button/styles/pressed = SubResource("StyleBoxFlat_4rppt")
+Label/font_sizes/font_size = 30
+Label/fonts/font = ExtResource("1_4rppt")
+Label/styles/normal = SubResource("StyleBoxFlat_oio36")
+OptionButton/font_sizes/font_size = 30
+OptionButton/fonts/font = ExtResource("1_4rppt")
+TextEdit/font_sizes/font_size = 30
+TextEdit/fonts/font = ExtResource("1_4rppt")
