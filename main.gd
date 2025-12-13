@@ -5,23 +5,17 @@ extends Node2D
 @onready var character_sprite = $VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/HBoxContainer/ColorRect2/Sprite2D
 @onready var bingo_box = $VBoxContainer/HBoxContainer/BingoBox
 
-const character_sprites : Array = [preload("res://art/mouse.png"), preload("res://art/jonkbot.png")]
-enum jobs {MOUSE, JONKBOT}
+const character_sprites : Array = [preload("res://art/mouse.png"), preload("res://art/jonkbot.png"), preload("res://art/greytide.png")]
+enum jobs {MOUSE, JONKBOT, GREYTIDE}
+enum species {HUMAN, REPTILIAN, SLIME, DIONA, DWARF, ARACHNID, MOTH, VOX, VULPKANIN}
 var job
+var selected_job : int
 
 func _ready():
 	for child in character_box.get_children():
 		child.hide()
 		
 	character_box.get_child(0).show()
-
-func setup_job_MOUSE():
-	
-	print("wow!")
-	pass
-	
-func setup_job_JONKBOT():
-	pass
 	
 func job_selected(index):
 	if index == -1:
@@ -38,19 +32,22 @@ func job_selected(index):
 	character_sprite.texture = character_sprites[index]
 	var sprite_size = character_sprite.texture.get_size() * character_sprite.scale.x
 	
-	if sprite_size > character_sprite.get_parent().size:
-		character_sprite.get_parent().size = sprite_size
-
+	if sprite_size.x > character_sprite.get_parent().size.x or sprite_size.y > character_sprite.get_parent().size.y :
+		character_sprite.get_parent().custom_minimum_size = sprite_size
+	
+	#godot sucks sometimes
+	await get_tree().process_frame
 	character_sprite.position = character_sprite.get_parent().size / 2.0
 	character_sprite.show()
 	
 	
-	
-	var func_string = "setup_job_" + job
-	call(func_string)
-	
-	var bingo_string = "setup_board_" + job
-	bingo_box.call(bingo_string)
+	if index < 2:
+		var bingo_string = "setup_board_" + job
+		bingo_box.call(bingo_string)
+		
+	else:
+		$VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/OptionButton2.show()
+		selected_job = index
 	
 	
 func reveal_score():
@@ -70,3 +67,8 @@ func reveal_score():
 	score = score.rstrip(",")
 		
 	$VBoxContainer/HBoxContainer3/Label.text = " Your Score is: " + score
+
+
+func species_selected(index):
+	var bingo_string = "setup_board_" + job
+	bingo_box.call(bingo_string, species.keys()[index])

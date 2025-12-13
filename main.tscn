@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ddhwnp2yvivbj"]
+[gd_scene load_steps=13 format=3 uid="uid://ddhwnp2yvivbj"]
 
 [ext_resource type="Texture2D" uid="uid://cjnlh7diehbn5" path="res://art/id_bg.png" id="1_0xm2m"]
 [ext_resource type="Shader" uid="uid://cptvaks5gfsjq" path="res://starfield.gdshader" id="1_7mycd"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dmkik6mrmn61d" path="res://art/mouse.png" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://b4tpx41873ohq" path="res://bingo_box.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://ebl1ke1axcmb" path="res://features_mouse.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://fml56653a66j" path="res://features_jonkbot.gd" id="8_4c57u"]
+[ext_resource type="Script" uid="uid://dgxt1tbyonwo2" path="res://features_greytide.gd" id="9_efxa6"]
 [ext_resource type="Theme" uid="uid://y3613ec43hl4" path="res://bingo_theme.tres" id="9_kek77"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
@@ -78,11 +80,36 @@ placeholder_text = "Your Server Here"
 
 [node name="OptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
 layout_mode = 2
-item_count = 2
+item_count = 3
 popup/item_0/text = "Mouse"
 popup/item_0/id = 0
 popup/item_1/text = "Jonkbot"
 popup/item_1/id = 2
+popup/item_2/text = "Greytide"
+popup/item_2/id = 2
+
+[node name="OptionButton2" type="OptionButton" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
+visible = false
+layout_mode = 2
+item_count = 9
+popup/item_0/text = "Human"
+popup/item_0/id = 0
+popup/item_1/text = "Reptilian"
+popup/item_1/id = 2
+popup/item_2/text = "Slime"
+popup/item_2/id = 2
+popup/item_3/text = "Diona"
+popup/item_3/id = 3
+popup/item_4/text = "Dwarf"
+popup/item_4/id = 4
+popup/item_5/text = "Arachnid"
+popup/item_5/id = 5
+popup/item_6/text = "Moth"
+popup/item_6/id = 6
+popup/item_7/text = "Vox"
+popup/item_7/id = 7
+popup/item_8/text = "Vulpkanin"
+popup/item_8/id = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter"]
 layout_mode = 2
@@ -111,6 +138,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="FeaturesMOUSE" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
+visible = false
 layout_mode = 2
 script = ExtResource("7_5vw27")
 
@@ -142,6 +170,7 @@ text = " Time Alive: 0:00:00 "
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Clock"]
+custom_minimum_size = Vector2(103, 44)
 layout_mode = 2
 text = "Start Clock"
 
@@ -156,6 +185,7 @@ text = "Items Eaten: 0"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Eaten"]
+custom_minimum_size = Vector2(103, 44)
 layout_mode = 2
 text = "Ate a Food"
 
@@ -170,6 +200,7 @@ text = "Liquids Drank : 0"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Drank"]
+custom_minimum_size = Vector2(103, 44)
 layout_mode = 2
 text = "Drank"
 
@@ -180,13 +211,14 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_h2yge")
-text = "Finished Shift"
+text = "Survived Shift"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Finished"]
+custom_minimum_size = Vector2(103, 44)
 layout_mode = 2
 toggle_mode = true
-text = "Finished"
+text = "Survived"
 
 [node name="Escaped" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE"]
 layout_mode = 2
@@ -199,6 +231,7 @@ text = "Escaped to Centcomm"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Escaped"]
+custom_minimum_size = Vector2(103, 44)
 layout_mode = 2
 toggle_mode = true
 text = "Escaped"
@@ -206,35 +239,20 @@ text = "Escaped"
 [node name="FeaturesJONKBOT" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
 visible = false
 layout_mode = 2
+script = ExtResource("8_4c57u")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
+[node name="Clock" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme = ExtResource("3_h2yge")
-text = "Lives lost: 0"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme = ExtResource("3_h2yge")
-text = " Longest Life: 00:00:00 "
-horizontal_alignment = 1
-
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer3"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/Clock"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_h2yge")
 text = " Time Alive: 0:00:00 "
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer3"]
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/Clock"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 text = "Start Clock"
 
@@ -249,6 +267,7 @@ text = "Jokes told: 0"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer4"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 text = "Told a Joke"
 
@@ -263,6 +282,7 @@ text = "Trips: 0"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer5"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 text = "Tripped Someone"
 
@@ -277,6 +297,7 @@ text = "Unique Victims: 0"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer8"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 text = "Tripped Someone"
 
@@ -287,13 +308,14 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_h2yge")
-text = "Finished Shift"
+text = "Survived Shift"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer6"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 toggle_mode = true
-text = "Finished"
+text = "Lived"
 
 [node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT"]
 layout_mode = 2
@@ -306,6 +328,104 @@ text = "Escaped to Centcomm"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer7"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+toggle_mode = true
+text = "Escaped"
+
+[node name="FeaturesGREYTIDE" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox"]
+visible = false
+layout_mode = 2
+script = ExtResource("9_efxa6")
+
+[node name="Clock" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Clock"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = " Time Alive: 0:00:00 "
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Clock"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+text = "Start Clock"
+
+[node name="Airlocks" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Airlocks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Unique Airlocks Entered: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Airlocks"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+text = "Entered Airlock"
+
+[node name="Assists" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Assists"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Crew Assisted: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Assists"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+text = "Assisted Crew"
+
+[node name="Attacks" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Attacks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Blows landed on Antags: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Attacks"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+text = "Hurt Antagonist"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/HBoxContainer6"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Survived Shift"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/HBoxContainer6"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+toggle_mode = true
+text = "Lived"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/HBoxContainer7"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_h2yge")
+text = "Escaped to Centcomm"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/HBoxContainer7"]
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
 toggle_mode = true
 text = "Escaped"
@@ -739,7 +859,16 @@ text = " Your Score is: 00000000000000 "
 vertical_alignment = 1
 
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/OptionButton" to="." method="job_selected"]
+[connection signal="item_selected" from="VBoxContainer/HBoxContainer/CharacterBox/GenericCharacter/OptionButton2" to="." method="species_selected"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Clock/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="timer_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Eaten/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="ate_food"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE/Drank/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesMOUSE" method="drank_liquid"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/Clock/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT" method="timer_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer4/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT" method="told_joke"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer5/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT" method="tripped_someone"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT/HBoxContainer8/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesJONKBOT" method="new_victim"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Clock/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE" method="timer_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Airlocks/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE" method="entered_airlock"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Assists/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE" method="assisted_crew"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE/Attacks/Button" to="VBoxContainer/HBoxContainer/CharacterBox/FeaturesGREYTIDE" method="attacked_antag"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer3/Button" to="." method="reveal_score"]

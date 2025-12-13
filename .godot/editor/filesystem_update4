@@ -1,7 +1,6 @@
 res://main.tscn
-res://general.tres
-res://bingo_box.gd
 res://starfield.gdshader
-res://main.gd
-res://features_mouse.gd
+res://general.tres
 res://bingo_theme.tres
+res://bingo_box.gd
+res://bingo_goals.gd
